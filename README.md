@@ -1,181 +1,43 @@
-#  Smart IoT Health Monitoring System
+<div align="center">
 
-A real-time IoT-based health monitoring system built with **ESP32**, **MAX30105 Pulse Sensor**, **Adafruit AHTX0 Sensor**, **Firebase Realtime Database**, and a custom-built **Android mobile app** for real-time data visualization.
+![Pulse Watch — Smart IoT Health Monitoring System, HNDSE 24.2F Group 03](assets/banner.svg)
 
-![IoT Image](https://raw.githubusercontent.com/AmjadAzward/IoT-Coursework-HNDSE24.2F-Group-03/main/Images/01.jpg)
+[![Live on Vercel](https://img.shields.io/badge/Live_demo-Vercel-111827?style=for-the-badge&logo=vercel)](https://hndse-iot-watch.vercel.app/)
+![ESP32](https://img.shields.io/badge/ESP32-08796A?style=for-the-badge&logo=espressif&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFB648?style=for-the-badge&logo=firebase&logoColor=222222)
+![Android](https://img.shields.io/badge/Android-3856B8?style=for-the-badge&logo=android&logoColor=white)
 
-![IoT Image 2](https://raw.githubusercontent.com/AmjadAzward/IoT-Coursework-HNDSE24.2F-Group-03/main/Images/02.jpg)
+**An ESP32 wearable prototype that records pulse, oxygen saturation, environmental readings and possible cough events.**
 
-![IoT Image 3](https://raw.githubusercontent.com/AmjadAzward/IoT-Coursework-HNDSE24.2F-Group-03/main/Images/03.jpg)
+[Open dashboard](https://hndse-iot-watch.vercel.app/) · [Hardware](#hardware) · [Run locally](#run-locally) · [Coursework](#coursework)
 
-![IoT Image 4](https://raw.githubusercontent.com/AmjadAzward/IoT-Coursework-HNDSE24.2F-Group-03/main/Images/04.jpg)
+</div>
 
-![IoT Image 5](https://raw.githubusercontent.com/AmjadAzward/IoT-Coursework-HNDSE24.2F-Group-03/main/Images/05.jpg)
+## Dashboard
 
-##  About the Project
+[![Pulse Watch dashboard showing an hour of sample heart rate readings and five sensor summaries](assets/dashboard.png)](https://hndse-iot-watch.vercel.app/)
 
-This project monitors key health parameters such as:
-- Heart Rate (BPM)
-- Blood Oxygen (SpO₂)
-- Body Temperature
-- Humidity
-- Cough Detection (via algorithm)
-- Air Quality
-  
-The data is transmitted from ESP32 to Firebase in real time and displayed on a dedicated Android app, making it ideal for remote health tracking.
+Choose 15, 30 or 60 minutes to compare the heart rate trend, range and cough count. The public demo uses **simulated readings** and has no connection to the watch or Firebase.
 
----
+## Hardware
 
-##  Features
+The [ESP32 firmware](Codes/Full%20Implementation/Smart_Watch.ino) writes timestamped readings to `/sensorData` and records possible coughs separately under `/coughEvents` in Firebase Realtime Database.
 
--  Real-time sensor data logging from ESP32
--  Firebase Realtime Database integration
--  Custom Android mobile app to display health vitals
--  Alert system for abnormal readings (upcoming)
--  Easily extendable for other health sensors or platforms
+| Input | What the prototype records |
+| --- | --- |
+| MAX30105 | Estimated heart rate and blood oxygen saturation |
+| AHTX0 | Ambient temperature and relative humidity |
+| Air quality sensor | Analog signal scaled to 0–100%, without AQI calibration |
+| Sound and tilt sensors | Possible cough events detected by the firmware |
 
+[Prototype photo](Images/01.jpg) · [Circuit diagram](Circuit%20Diagram.png) · [Bill of materials](Bill%20of%20Materials.xlsx)
 
----
+## Run locally
 
-##  Software Requirements
+- **Dashboard** — Run `python3 -m http.server 8000 --directory web` from the repository root and open [localhost:8000](http://localhost:8000). Vercel serves the same `web/` directory without a build step.
+- **Android** — Open [Mobile App](Mobile%20App/) in Android Studio, sync Gradle and run on an emulator or Android device.
+- **Watch** — Open the firmware in Arduino IDE with ESP32 board support. Install Firebase ESP Client, SparkFun MAX3010x and Adafruit AHTX0. Configure your own Wi-Fi and Firebase credentials locally before uploading. Keep credentials out of Git.
 
-- Arduino IDE
-- Android Studio
-- Firebase Console
-- Required Libraries for Arduino:
-  - `WiFi.h`
-  - `Firebase_ESP_Client.h`
-  - `FirebaseJson.h`
-  - `MAX30105.h`
-  - `spo2_algorithm.h`
-  - `heartRate.h`
-  - `Adafruit_AHTX0.h`
-- Android App dependencies:
-  - Firebase Realtime Database SDK
+## Coursework
 
----
-
-##  Arduino IDE Installation
-
-1. Download Arduino IDE: [https://www.arduino.cc/en/software](https://www.arduino.cc/en/software)
-2. Add ESP32 board URL in Preferences:
-https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
-
-markdown
-Copy
-Edit
-3. Install ESP32 Board from Boards Manager.
-4. Install required libraries via **Library Manager**.
-
----
-
-##  Firebase Setup
-
-1. Create a Firebase project from [Firebase Console](https://console.firebase.google.com/)
-2. Enable **Realtime Database**
-3. Copy:
-- **Web API Key**
-- **Database URL**
-4. Update rules for testing:
-  
-{
-  "rules": {
-    ".read": true,
-    ".write": true
-  }
-}
-
-Use the API key and URL in both Arduino code and Android app.
-
-🧪 Installation
-
-
-Open the .ino file in Arduino IDE.
-
-Replace your credentials:
-
-#define WIFI_SSID "YourSSID"
-#define WIFI_PASSWORD "YourPassword"
-#define API_KEY "YourFirebaseWebAPIKey"
-#define DATABASE_URL "https://your-project-id.firebaseio.com/"
-Select ESP32 board and upload the code.
-
-
----
-
-##  About the App
-
-This mobile app displays live health parameters collected from IoT sensors connected to an ESP32 and pushed to Firebase. It's designed for patients, doctors, or caretakers to remotely monitor:
-
--  Heart Rate (BPM)
--  Blood Oxygen Level (SpO₂)
--  Body Temperature
--  Humidity
--  Cough Detection (Alert)
-
----
-
-##  Features
-
--  Real-time data sync from Firebase
--  Live vitals displayed using TextViews or Cards
--  Simple and responsive UI
--  Abnormal value alerts (future scope)
--  Works on any Android device with internet
-
----
-
-## 🛠️ Tech Stack
-
-- Java / Kotlin (select based on your app)
-- Android Studio
-- Firebase Realtime Database
-- Material Design UI Components
-
----
-
-##  Firebase Integration
-
-1. Go to [Firebase Console](https://console.firebase.google.com/)  
-2. Add a new Android app to your project  
-3. Download `google-services.json` and place it in:
-/app/google-services.json
-
-4. Enable Realtime Database and set rules:
-{
-  "rules": {
-    ".read": true,
-    ".write": true
-  }
-}
-
-Your Firebase structure should look like:
-
-json
-
-{
-  "HeartRate": 78,
-  "SpO2": 96,
-  "Temperature": 36.5,
-  "Humidity": 55,
-  "CoughDetected": "No"
-}
-
-
----
-
-##  Source & GitHub Repositories for Tools/Libraries Used
-
-| Tool / Library               | Description                                | GitHub / Source Link                                      |
-|-----------------------------|--------------------------------------------|-----------------------------------------------------------|
-| Arduino IDE                  | Official Arduino IDE source                 | https://github.com/arduino/Arduino                        |
-| ESP32 Arduino Core           | ESP32 support for Arduino IDE               | https://github.com/espressif/arduino-esp32                |
-| WiFi Library (Arduino ESP32) | WiFi support for ESP32                       | Included in esp32 Arduino Core (see above)                |
-| Firebase ESP Client          | Firebase client library for ESP32            | https://github.com/mobizt/Firebase-ESP-Client             |
-| FirebaseJson                | JSON parsing helper library for ESP clients | https://github.com/mobizt/Firebase-ESP-Client (included)  |
-| MAX30105 Sensor Library      | Arduino library for MAX30105 sensor          | https://github.com/sparkfun/SparkFun_MAX3010_Sensor_Library |
-| spo2_algorithm              | SPO2 and heart rate algorithm implementation | Often custom or embedded; some examples on GitHub; no official repo |
-| Adafruit AHTX0 Library       | Sensor driver for AHT10/AHT20 temperature/humidity sensors | https://github.com/adafruit/Adafruit_AHTX0                |
-| Android Studio              | Official Android IDE source                   | https://android.googlesource.com/platform/tools/studio/   |
-| Firebase Android SDK        | Firebase SDK for Android                       | https://github.com/firebase/firebase-android-sdk          |
-
+[Project report](Report%20.pdf) · [Presentation](Internet%20of%20Things.pptx) · [Sensor tests](Codes/) · [System design](System.drawio) · [Mobile design](Mobile.drawio)

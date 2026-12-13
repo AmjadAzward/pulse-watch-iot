@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="210" viewBox="0 0 1080 210">
+<defs><linearGradient id="g"><stop stop-color="#093348"/><stop offset="1" stop-color="#08796a"/></linearGradient></defs>
+<rect width="1080" height="210" rx="25" fill="url(#g)"/>
+<g font-family="Arial, sans-serif"><text x="52" y="57" fill="#bcff97" font-size="18" letter-spacing="3">HNDSE 24.2F  /  GROUP 03</text>
+<text x="48" y="124" font-weight="bold" font-size="60" fill="white">Pulse Watch</text>
+<text x="52" y="167" fill="#d2f6ef" font-size="24">Smart IoT Health Monitoring System</text></g>
+<circle cx="850" cy="105" r="148" fill="none" stroke="#ffffff" opacity=".12" stroke-width="42"/>
+<path d="M630 109h106l29-32 38 60 42-105 45 147 35-70h115" stroke="#bcff97" fill="none" stroke-linejoin="round" stroke-width="7"/>
+</svg>
